@@ -1,0 +1,79 @@
+======================================================================
+  FIX ROUND: Convergence + Fair Scaling + Experiment Fix
+  Start: 2026-05-25 13:58:29
+======================================================================
+
+[FIX 1] N=6 NC=5 convergence check
+--------------------------------------------------
+  Running NC=5 (expect ~30-60 min)...
+  NC=5: eps=0.106459, time=4887.0s
+  Running Nk=3, NC=4...
+  Nk=3,NC=4: eps=0.106608, time=4598.0s
+
+  Convergence summary:
+  NC=3: 0.112110
+  NC=4: 0.106657  (diff from NC=3: 4.86%)
+  NC=5: 0.106459  (diff from NC=4: 0.19%)
+  Nk=3,NC=4: 0.106608
+  CONVERGED: NC=4->NC=5 change < 1%. Best estimate: 0.106459
+
+
+[FIX 2] Fair Scaling: uniform spacing E_k = k/(N-1)
+--------------------------------------------------
+  Temperature: linear gradient from T=1 to T=10 across N-1 baths
+  alpha=1.5, Gamma=3, NC=3
+  N=3: E=['0.000', '0.500', '1.000']
+       T=['1.0', '10.0']
+    eps=0.099965 (3.3s)
+  N=4: E=['0.000', '0.333', '0.667', '1.000']
+       T=['1.0', '5.5', '10.0']
+    eps=0.037790 (13.9s)
+  N=5: E=['0.000', '0.250', '0.500', '0.750', '1.000']
+       T=['1.0', '4.0', '7.0', '10.0']
+    eps=0.017774 (45.4s)
+  N=6: E=['0.000', '0.200', '0.400', '0.600', '0.800', '1.000']
+       T=['1.0', '3.2', '5.5', '7.8', '10.0']
+    eps=0.008179 (123.9s)
+  N=7: E=['0.000', '0.167', '0.333', '0.500', '0.667', '0.833', '1.000']
+       T=['1.0', '2.8', '4.6', '6.4', '8.2', '10.0']
+    eps=0.003650 (325.4s)
+
+  Fair scaling data:
+    N=3: eps=0.099965
+    N=4: eps=0.037790
+    N=5: eps=0.017774
+    N=6: eps=0.008179
+    N=7: eps=0.003650
+
+  Power law: eps ~ 7.4442 * N^(-3.8387)  RMS=0.004542
+/home/linux/heat_engines/fix_round.py:168: OptimizeWarning: Covariance of the parameters could not be estimated
+  popt, _ = curve_fit(sat, ns, eps_arr, p0=[0.2, 5.0], maxfev=10000)
+  Saturation: eps ~ 0.0335*(1-exp(-N/0.03))  RMS=0.035258
+  Linear: eps ~ -0.0222*N + 0.1446  RMS=0.015977
+  Best fit: power (RMS=0.004542)
+
+
+[FIX 3] Experimental prediction (corrected)
+--------------------------------------------------
+  Paper natural units: T in energy units (kB=1, hbar=1)
+  T=1 means kBT = 1 [energy unit]. If E in meV, T=1 -> 11.6 K
+
+  Results (E_scale = 1 meV):
+    N=3, alpha=0.5, T=[1,5]: eps = 0.000000 meV -> V_oc = 0.0 uV
+    N=3, alpha=1.5, T=[1,5]: eps = 0.107145 meV -> V_oc = 107.1 uV
+    N=4, alpha=1.0, T=[1,3,5]: eps = 0.042436 meV -> V_oc = 42.4 uV
+    BM prediction: 0 for all cases
+
+  ==================================================
+  FINAL EXPERIMENTAL STATEMENT:
+  ==================================================
+  In Dutta 2017 conditions (molecular junction, Delta_E ~ 1 meV):
+  Model predicts ergotropy = 0.1071 meV (alpha=1.5, N=3, T=[1,5])
+  Open-circuit voltage = 107.1 uV
+  BM theory predicts: 0 (identically)
+  Enhancement: BM=0 -> HEOM=0.1071 (qualitative difference)
+  Detectable by STM thermovoltage at T ~ 10-60 K
+  ==================================================
+
+All results saved to: /home/linux/heat_engines/data/scaling_study/fix_round_results.json
+Done: 2026-05-25 16:45:16

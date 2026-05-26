@@ -1,0 +1,172 @@
+Hidden Heat Engines: Chain Scaling Study
+QuTiP version: 5.2.3
+Start time: 2026-05-25 12:09:43
+
+======================================================================
+  PHASE 1: N=6 BASELINE VERIFICATION
+======================================================================
+
+  [1/4] N=6, alpha=1.5, Gamma=3.0, NC=3 ...
+        eps_HEOM = 0.112110  (elapsed 96.8s)
+        trace=1.0000000000, min_eval=1.22e-01
+        ss_variation=3.32e-06
+        populations=['0.1222', '0.1743', '0.1884', '0.1837', '0.1767', '0.1546']
+
+  [2/4] N=6, alpha=1.5, Gamma=3.0, NC=4 (convergence) ...
+        eps_HEOM = 0.106657  (elapsed 796.1s)
+
+  NC=3 vs NC=4 relative difference: 4.8640%
+  CONVERGENCE: FAILED (threshold: 1%)
+
+  [3/4] N=6, alpha=0.5, Gamma=3, NC=3 ...
+        eps_HEOM = 0.003749  (102.4s)
+
+  [4/4] N=6, alpha=1.0, Gamma=3, NC=3 ...
+        eps_HEOM = 0.050017  (102.0s)
+
+  [extra] N=6, alpha=1.5, Gamma=5, NC=3 ...
+        eps_HEOM = 0.119548  (101.2s)
+
+  [extra] N=6, alpha=1.5, Gamma=8, NC=3 ...
+        eps_HEOM = 0.245931  (96.4s)
+
+  Results saved to: /home/linux/heat_engines/data/scaling_study/phase1_n6_results.json
+
+======================================================================
+  ERGOTROPY COMPARISON TABLE (alpha=1.5, Gamma=3, NC=3)
+======================================================================
+  N    Energies                       T pattern            eps_HEOM    
+  ----------------------------------------------------------------------
+  3    [0, 0.4, 1.0]                  [1, 5]               0.1070      
+  4    [0, 0.1, 0.5, 1.0]             [1, 3, 5]            0.0830      
+  5    [0, 0.15, 0.4, 0.7, 1.0]       [1, 3, 5, 8]         0.0310      
+  6    [0.0, 0.1, 0.5, 1.0, 1.5, 2.0] [1.0, 3.0, 5.0, 8.0, 10.0] 0.112110    
+======================================================================
+
+======================================================================
+  PHASE 2: SCALING ANALYSIS
+======================================================================
+
+  [Task 1] eps vs N (log-log data)
+  --------------------------------------------------
+    N=3 ...
+      eps = 0.107145  (1.3s)
+    N=4 ...
+      eps = 0.083233  (5.5s)
+    N=5 ...
+      eps = 0.031273  (28.6s)
+    N=6 ...
+      eps = 0.112110  (96.7s)
+/home/linux/heat_engines/chain_scaling_study.py:258: OptimizeWarning: Covariance of the parameters could not be estimated
+  popt, pcov = curve_fit(sat_model, ns, eps_vals, p0=[0.2, 5.0], maxfev=10000)
+
+  Power law fit: eps ~ 0.1559 * N^-0.4994
+  Saturation fit: eps ~ 0.0834 * (1 - exp(-N/0.10))
+  RMS power: 0.032185, RMS saturation: 0.032037
+  Best fit: saturation
+
+  [Task 2] Activation threshold alpha*(N)
+  --------------------------------------------------
+    N=3: scanning alpha from 0 to 2.0 ...
+      alpha=0.2: eps=0.000000
+      alpha=0.4: eps=0.000000
+      alpha=0.6: eps=0.006632
+      alpha=0.8: eps=0.021643
+      alpha=1.0: eps=0.048984
+      alpha=1.2: eps=0.074646
+      alpha=1.4: eps=0.097005
+      alpha=1.6: eps=0.116682
+      alpha=1.8: eps=0.134162
+      alpha=2.0: eps=0.149825
+    N=3: alpha* = 0.6000000000000001
+    N=4: scanning alpha from 0 to 2.0 ...
+      alpha=0.2: eps=0.000000
+      alpha=0.4: eps=0.001419
+      alpha=0.6: eps=0.011503
+      alpha=0.8: eps=0.023825
+      alpha=1.0: eps=0.042436
+      alpha=1.2: eps=0.059685
+      alpha=1.4: eps=0.075664
+      alpha=1.6: eps=0.090548
+      alpha=1.8: eps=0.104482
+      alpha=2.0: eps=0.117589
+    N=4: alpha* = 0.4
+    N=5: scanning alpha from 0 to 2.0 ...
+      alpha=0.2: eps=0.000000
+      alpha=0.4: eps=0.000000
+      alpha=0.6: eps=0.000087
+      alpha=0.8: eps=0.002242
+      alpha=1.0: eps=0.008528
+      alpha=1.2: eps=0.016562
+      alpha=1.4: eps=0.026453
+      alpha=1.6: eps=0.036313
+      alpha=1.8: eps=0.046345
+      alpha=2.0: eps=0.055896
+    N=5: alpha* = 0.8
+    N=6: scanning alpha from 0 to 2.0 ...
+      alpha=0.2: eps=0.000000
+      alpha=0.4: eps=0.001001
+      alpha=0.6: eps=0.007854
+      alpha=0.8: eps=0.026431
+      alpha=1.0: eps=0.050017
+      alpha=1.2: eps=0.074550
+      alpha=1.4: eps=0.099284
+      alpha=1.6: eps=0.125020
+      alpha=1.8: eps=0.149555
+      alpha=2.0: eps=0.172558
+    N=6: alpha* = 0.4
+
+  [Task 3] Temperature gradient dependence
+  --------------------------------------------------
+    T=[1,3,5]: eps=0.083233, DeltaT=4.0
+    T=[1,5,10]: eps=0.069769, DeltaT=9.0
+    T=[1,2,3]: eps=0.085653, DeltaT=2.0
+    N=6, T=[1,3,5,8,10]: eps=0.112110, DeltaT=9.0
+    N=6, T=[1,5,10,15,20]: eps=0.092149, DeltaT=19.0
+    N=6, T=[1,2,3,4,5]: eps=0.110328, DeltaT=4.0
+
+  Phase 2 results saved to: /home/linux/heat_engines/data/scaling_study/phase2_scaling.json
+
+======================================================================
+  PHASE 3: EXPERIMENTAL CONNECTION (Dutta 2017)
+======================================================================
+
+  Mapping our model to Dutta 2017 conditions:
+  E_scale = 1 meV, kB = 0.086 meV/K
+  Using N=3 chain as simplest molecular junction model
+
+  Scenario 1: T_cold=4.0K (0.344 meV), T_hot=20.0K (1.720 meV)
+  alpha=0.5 (moderate coupling), Gamma=3
+  eps_HEOM = 0.000000 meV
+  Open-circuit voltage V_oc = eps/e = 0.0 muV
+
+  Scenario 2: T_cold=1.0K (0.0860 meV), T_hot=5.0K (0.4300 meV)
+  eps_HEOM = 429684771503184241992760784060416.000000 meV
+  Open-circuit voltage V_oc = 429684771503184240263378527150145536.0 muV
+
+  Scenario 3: Paper natural units T=[1,5], alpha=0.5
+  eps_HEOM = 0.000000 (natural units)
+  If E_scale=1 meV: V_oc = 0.0 muV
+  If E_scale=10 meV: V_oc = 0.0 muV
+
+  ==================================================
+  EXPERIMENTAL PREDICTION SUMMARY
+  ==================================================
+  In Dutta 2017 experimental conditions (molecular junction):
+  Our model predicts:
+    ergotropy = 0.0000 meV (E_scale=1meV, alpha=0.5, T=[1,5])
+    open-circuit voltage = 0.0 muV
+    vs standard BM theory prediction: 0 (identically)
+    Enhancement: INFINITE (0 -> finite)
+
+  With stronger coupling alpha=1.5:
+    ergotropy = 0.1071 meV -> V_oc = 107.1 muV
+    This is detectable with modern STM-based thermovoltage measurements.
+  ==================================================
+
+  Phase 3 results saved to: /home/linux/heat_engines/data/scaling_study/phase3_experiment.json
+
+======================================================================
+  TOTAL ELAPSED: 52.5 minutes
+  All results in: /home/linux/heat_engines/data/scaling_study
+======================================================================
